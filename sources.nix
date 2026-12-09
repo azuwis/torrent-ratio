@@ -12,6 +12,7 @@ builtins.mapAttrs
       lock = (import ./sources.lock).${name} or { };
       isLocked = update == false && lock != { };
       fetchGitArgs = {
+        exportIgnore = false;
         shallow = true;
       }
       // input
@@ -26,20 +27,12 @@ builtins.mapAttrs
           { }
       );
     in
-    if isLocked then
-      lock
-      // {
-        outPath = builtins.fetchTarball {
-          url = input.url + "/archive/" + lock.rev + ".tar.gz";
-          sha256 = lock.narHash;
-        };
-      }
-    else
-      builtins.trace "Fetching ${name} ${builtins.toJSON fetchGitArgs}" (builtins.fetchGit fetchGitArgs)
+    builtins.fetchGit fetchGitArgs
   )
   {
     devshell = {
       url = "https://github.com/numtide/devshell";
+      ref = "main";
     };
     nixpkgs = {
       url = "https://github.com/NixOS/nixpkgs";
