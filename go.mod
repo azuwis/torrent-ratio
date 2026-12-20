@@ -5,15 +5,15 @@ go 1.26.0
 require (
 	github.com/elazarl/goproxy v1.9.5
 	github.com/kr/pretty v0.3.1
-	github.com/mattn/go-sqlite3 v1.14.53
-	golang.org/x/crypto v0.61.0
+	github.com/mattn/go-sqlite3 v1.14.55
+	golang.org/x/crypto v0.62.0
 	gopkg.in/yaml.v2 v2.4.0
 )
 
 require (
 	github.com/kr/text v0.2.0 // indirect
 	github.com/rogpeppe/go-internal v1.12.0 // indirect
-	golang.org/x/net v0.64.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/term v0.49.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
